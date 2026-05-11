@@ -1,0 +1,144 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "emotional_tone": "Professional, authoritative, transparent, and efficient.",
+  "typography": {
+    "fonts": {
+      "headings": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-none",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed font-normal",
+      "small": "text-sm text-muted-foreground",
+      "overline": "text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+    }
+  },
+  "colors": {
+    "background": {
+      "default": "#FFFFFF",
+      "muted": "#F3F4F6",
+      "surface": "#FAFAFA"
+    },
+    "foreground": {
+      "default": "#000000",
+      "muted": "#4B5563",
+      "inverse": "#FFFFFF"
+    },
+    "primary": {
+      "default": "#002FA7",
+      "hover": "#002480",
+      "foreground": "#FFFFFF"
+    },
+    "ai_accent": {
+      "default": "#FF6B00",
+      "subtle": "#FFF0E6",
+      "foreground": "#000000"
+    },
+    "status": {
+      "pending": "#F59E0B",
+      "review": "#3B82F6",
+      "interview": "#8B5CF6",
+      "accepted": "#10B981",
+      "rejected": "#EF4444"
+    },
+    "border": {
+      "default": "#E5E7EB",
+      "focus": "#002FA7"
+    }
+  },
+  "spacing": {
+    "container_padding": "p-6 md:p-8 lg:p-12",
+    "section_gap": "gap-12 md:gap-20",
+    "component_gap": "gap-4 md:gap-6",
+    "form_spacing": "gap-6"
+  },
+  "layout_patterns": {
+    "general": {
+      "radius": "rounded-none md:rounded-md",
+      "shadows": "shadow-none",
+      "borders": "border border-gray-200"
+    },
+    "landing_page": {
+      "hero": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[80vh]",
+      "job_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+      "bento_features": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6"
+    },
+    "dashboard": {
+      "wrapper": "grid grid-cols-1 md:grid-cols-[240px_1fr] min-h-screen",
+      "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4",
+      "cards": "border border-gray-200 p-6 bg-white"
+    }
+  },
+  "components_instructions": {
+    "navigation": "Sticky header with crystal glassmorphism (`backdrop-blur-xl bg-white/70 border-b border-gray-200/50`). Must include brand logo, primary navigation links, and login/dashboard CTA.",
+    "buttons": "Sharp edges or max `rounded-md`. High contrast. Primary buttons must be solid `#002FA7` with white text. Hover state must explicitly define text color (`hover:bg-[#002480] hover:text-white`). Add `data-testid` to all.",
+    "inputs_and_forms": "Use Shadcn components heavily customized. 1px solid borders (`border-gray-200`). Padding `p-4`. On focus: `ring-2 ring-[#002FA7] border-transparent`. Labels must be bold or semi-bold. File upload must have a clear dashed dropzone.",
+    "job_cards": "Minimalist rectangular cards. 1px border. Do not use heavy drop shadows. On hover: `-translate-y-1 shadow-md border-gray-300 transition-all duration-200`. Include job title, location, type (Full-time, etc.), and a subtle apply button.",
+    "ai_analysis_panel": "Must stand out. Use the `ai_accent` color (`#FF6B00`) for borders or icons. Display match score with a circular progress or large typography. Strengths and gaps should use clean lists. Provide a clear recommendation badge.",
+    "tables": "Admin applicant list must use a dense, clean table (Shadcn Table). Column headers uppercase, tracking wide. Include status badges with clear colors. Hover on rows must have `bg-gray-50`. Action menu via Shadcn DropdownMenu.",
+    "modals": "Use Shadcn Dialog for AI details or quick application view. Overlay must be `bg-black/60 backdrop-blur-sm`. Content box must be `bg-white border border-gray-200 p-6`.",
+    "badges": "Flat colors. Light background with dark text for statuses (e.g., `bg-green-100 text-green-800` for Accepted)."
+  },
+  "media": {
+    "icons_library": "@phosphor-icons/react",
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/7d1a0343-d34e-4228-86c8-8971379b3dc1/images/e2bc3fc8ea87cbb7d98dfe0b0dbb34cbc0dd890ef2db3a33684a4e6c71459ed0.png",
+        "category": "hero",
+        "description": "Abstract minimalist architectural background for the landing page hero section. Use with an overlay or as an off-center graphic."
+      },
+      "ai_illustration": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/7d1a0343-d34e-4228-86c8-8971379b3dc1/images/2edda01133701be72bcbe5eba1e27ae7b67314629e3694904f0b8d547245818f.png",
+        "category": "feature",
+        "description": "Abstract AI node visualization to be used in the AI Compatibility Analysis section or admin dashboard hero to reinforce the AI capability."
+      },
+      "office_environment": {
+        "url": "https://images.pexels.com/photos/7654403/pexels-photo-7654403.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "about_us",
+        "description": "Diverse group of professionals working in a modern office, useful for 'Life at the Company' or general job listing cover."
+      },
+      "applicant_avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1610387694365-19fafcc86d86?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxidXNpbmVzcyUyMHBvcnRyYWl0JTIwY29ycG9yYXRlfGVufDB8fHx8MTc3ODQ4ODA0MXww&ixlib=rb-4.1.0&q=85",
+          "category": "avatar",
+          "description": "Female applicant avatar mockup."
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1640531005099-e44dde94945a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHw0fHxidXNpbmVzcyUyMHBvcnRyYWl0JTIwY29ycG9yYXRlfGVufDB8fHx8MTc3ODQ4ODA0MXww&ixlib=rb-4.1.0&q=85",
+          "category": "avatar",
+          "description": "Male applicant avatar mockup."
+        }
+      ]
+    }
+  },
+  "animations": {
+    "hover": "transition-all duration-200 ease-in-out",
+    "page_load": "framer-motion initial opacity-0 y-4, animate opacity-100 y-0, stagger children",
+    "buttons": "active:scale-95"
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 for normal text, 3:1 for large text. Specifically check text over the hero image.",
+    "focus": "All interactive elements MUST have `focus:ring-2 focus:ring-[#002FA7] focus:outline-none`.",
+    "aria": "Add aria-labels to icon-only buttons, aria-hidden to decorative SVG icons.",
+    "motion": "Respect prefers-reduced-motion media query."
+  },
+  "testing": {
+    "data_testid_rules": "All interactive elements, buttons, nav links, form inputs, status badges, and table rows MUST have a `data-testid` attribute in kebab-case. Examples: `data-testid='apply-job-button'`, `data-testid='login-email-input'`, `data-testid='ai-score-badge'`."
+  },
+  "instructions_to_main_agent": [
+    "Install required fonts: Cabinet Grotesk (from Fontshare or local assets) and IBM Plex Sans (Google Fonts).",
+    "Install @phosphor-icons/react for icons.",
+    "Build the landing page prioritizing clean, Swiss grid layouts. Avoid centering everything; use strong left-alignments.",
+    "The application form MUST use Shadcn components (Form, Input, Select) but strip out the default gray look in favor of sharp, 1px border black-and-white look.",
+    "For the Admin Dashboard, utilize Shadcn Table, Sidebar, and Tabs. Implement a very dense, data-rich 'Control Room' grid layout.",
+    "The AI Analysis modal/panel must visually pop. Use the Electric Amber (#FF6B00) accent color to differentiate AI insights from standard user data.",
+    "Replace generic placeholders with the provided media URLs.",
+    "Ensure the applicant dashboard has a clear visual timeline or status indicator for their applications.",
+    "Implement `data-testid` everywhere."
+  ]
+}
