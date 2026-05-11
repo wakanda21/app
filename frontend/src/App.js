@@ -1,52 +1,80 @@
-import { useEffect } from "react";
+import React from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AuthProvider } from "@/context/AuthContext";
+import { Toaster } from "@/components/ui/sonner";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import LandingPage from "@/pages/LandingPage";
+import JobDetailPage from "@/pages/JobDetailPage";
+import ApplyPage from "@/pages/ApplyPage";
+import LoginPage from "@/pages/LoginPage";
+import ApplicantDashboard from "@/pages/ApplicantDashboard";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import AdminLayout from "@/pages/admin/AdminLayout";
+import AdminOverview from "@/pages/admin/AdminOverview";
+import AdminJobs from "@/pages/admin/AdminJobs";
+import AdminApplications from "@/pages/admin/AdminApplications";
+import AdminApplicationDetail from "@/pages/admin/AdminApplicationDetail";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function Shell({ children }) {
+  const location = useLocation();
+  const hideFooter = location.pathname.startsWith("/admin");
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <>
+      <Header />
+      {children}
+      {!hideFooter && <Footer />}
+    </>
   );
-};
+}
 
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Shell>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/jobs/:id" element={<JobDetailPage />} />
+              <Route
+                path="/jobs/:id/apply"
+                element={
+                  <ProtectedRoute>
+                    <ApplyPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="/login" element={<LoginPage />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute role="applicant">
+                    <ApplicantDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute role="admin">
+                    <AdminLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<AdminOverview />} />
+                <Route path="jobs" element={<AdminJobs />} />
+                <Route path="applications" element={<AdminApplications />} />
+                <Route path="applications/:id" element={<AdminApplicationDetail />} />
+              </Route>
+            </Routes>
+          </Shell>
+        </BrowserRouter>
+        <Toaster position="top-right" />
+      </AuthProvider>
     </div>
   );
 }
