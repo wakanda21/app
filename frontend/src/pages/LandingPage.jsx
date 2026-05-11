@@ -14,7 +14,7 @@ import { Search, Sparkles, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const HERO_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/7d1a0343-d34e-4228-86c8-8971379b3dc1/images/e2bc3fc8ea87cbb7d98dfe0b0dbb34cbc0dd890ef2db3a33684a4e6c71459ed0.png";
+  "https://archiindonesia.com/wp-content/uploads/2024/11/about-2.jpg";
 
 export default function LandingPage() {
   const [jobs, setJobs] = useState([]);
@@ -67,17 +67,18 @@ export default function LandingPage() {
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-5">
-              AI-augmented recruitment platform
+              Work with Archi Indonesia
             </div>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-tight">
-              Find your next role.
+              Build your career.
               <br />
-              <span className="text-[#A89968]">Powered by intelligence</span>
+              <span className="text-[#A89968]">Shape Indonesia's gold</span>
               <span className="text-[#8C6F3A]">.</span>
             </h1>
             <p className="mt-6 text-base sm:text-lg text-gray-700 max-w-xl leading-relaxed">
-              Browse curated openings and apply in minutes. Our Claude-powered ATS analyses
-              your CV against every role for an honest compatibility score.
+              PT Archi Indonesia Tbk operates the Toka Tindung Gold Mine in North Sulawesi — one of the largest
+              integrated pure-play gold producers in Southeast Asia. Apply once, get an AI compatibility analysis,
+              and join a team of over 2,000 professionals.
             </p>
 
             <form onSubmit={onSearch} className="mt-8 flex flex-col sm:flex-row gap-3 max-w-2xl">
@@ -113,12 +114,12 @@ export default function LandingPage() {
                 <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Open roles</div>
               </div>
               <div>
-                <div className="font-display text-3xl font-bold">AI</div>
-                <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Match score</div>
+                <div className="font-display text-3xl font-bold">2,000+</div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Team members</div>
               </div>
               <div>
-                <div className="font-display text-3xl font-bold">2 min</div>
-                <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">To apply</div>
+                <div className="font-display text-3xl font-bold">1.9M oz</div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">Gold produced</div>
               </div>
             </div>
           </div>
@@ -139,9 +140,9 @@ export default function LandingPage() {
       <section className="border-b border-gray-200 bg-[#FAFAFA]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { icon: Sparkles, title: "Claude Sonnet 4.5 analysis", desc: "Every CV is scored against the JD with strengths, gaps, and a clear recommendation." },
-            { icon: ShieldCheck, title: "Transparent process", desc: "Track your application status from pending to interview, all in one place." },
-            { icon: Zap, title: "Fast applications", desc: "Upload your CV once, apply to any opening in under two minutes." },
+            { icon: Sparkles, title: "AI Compatibility Score", desc: "Our Claude Sonnet 4.5 ATS analyses your CV against each role with strengths, gaps, and a clear recommendation." },
+            { icon: ShieldCheck, title: "Right People, Right Positions", desc: "Archi believes Human Capital is the ultimate asset — we match talent to roles in our gold mining and processing operations." },
+            { icon: Zap, title: "Apply in Minutes", desc: "Upload your CV once, apply to any opening at our Toka Tindung site or Jakarta HQ in under two minutes." },
           ].map((f, i) => (
             <div key={i} data-testid={`feature-${i}`} className="flex gap-4">
               <div className="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center shrink-0">
@@ -161,11 +162,15 @@ export default function LandingPage() {
         <div className="flex items-end justify-between mb-8">
           <div>
             <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-2">
-              Open positions
+              Current vacancies · Toka Tindung Site & Jakarta HQ
             </div>
             <h2 className="font-display text-3xl lg:text-4xl font-bold tracking-tight">
-              Latest openings
+              Join the Underground Team
             </h2>
+            <p className="text-sm text-gray-600 mt-2 max-w-2xl">
+              We are currently developing a new mining project and seeking qualified, experienced professionals
+              for our Underground Team at the Toka Tindung Site, North Sulawesi.
+            </p>
           </div>
           <div className="hidden md:flex gap-3">
             <Select value={type} onValueChange={setType}>
@@ -220,13 +225,14 @@ export default function LandingPage() {
         <div className="mt-12 border border-gray-200 bg-white p-8 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
             <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A]">
-              For employers
+              For Archi HR & Recruiters
             </div>
             <h3 className="font-display text-2xl lg:text-3xl font-bold mt-2">
-              Run your entire hiring pipeline in one place.
+              Manage the entire recruitment pipeline in one place.
             </h3>
             <p className="text-sm text-gray-600 mt-2 max-w-2xl">
-              Manage openings, review applicants, and let AI surface the best matches automatically.
+              Post vacancies, review applicants, and let Claude Sonnet 4.5 surface the best matches against
+              each Toka Tindung position automatically.
             </p>
           </div>
           <Link

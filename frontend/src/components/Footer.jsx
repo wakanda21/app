@@ -5,42 +5,45 @@ export default function Footer() {
     <footer data-testid="site-footer" className="border-t border-[#E8E5DC] mt-24 bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
-            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 4 L36 36 H30 L26.5 28 H13.5 L10 36 H4 Z" stroke="#A89968" strokeWidth="2.4" strokeLinejoin="round" />
-              <path d="M16 22 L24 22" stroke="#A89968" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-            <div>
-              <div className="font-display font-bold text-lg text-[#1F1F1F] tracking-tight">HireFlow</div>
-              <div className="text-[10px] uppercase tracking-[0.25em] text-[#8A8A8A]">Recruitment Platform</div>
-            </div>
-          </div>
+          <img
+            src="/brand/logo-archi-footer.webp"
+            alt="Archi Indonesia"
+            className="h-12 w-auto"
+          />
           <p className="mt-5 text-sm text-[#525252] max-w-md leading-relaxed">
-            A modern AI-augmented recruitment platform. Built for transparent, data-driven hiring with a clean, professional experience.
+            PT Archi Indonesia Tbk is one of the largest pure-play gold producers in Indonesia and Southeast Asia,
+            headquartered in Jakarta. We operate the Toka Tindung Gold Mine in North Sulawesi.
+          </p>
+          <p className="mt-4 text-xs text-[#8A8A8A]">
+            Recruitment portal — built to support the Company's mission of placing the right people in the right positions.
           </p>
         </div>
         <div>
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A8A8A] mb-3">
-            For Applicants
+            Careers
           </div>
           <ul className="space-y-2 text-sm text-[#525252]">
-            <li><a href="/" className="hover:text-[#A89968]">Browse careers</a></li>
-            <li><a href="/login" className="hover:text-[#A89968]">Sign in</a></li>
+            <li><a href="/" className="hover:text-[#A89968]">Open positions</a></li>
+            <li><a href="/login" className="hover:text-[#A89968]">Sign in / Apply</a></li>
+            <li><a href="https://archiindonesia.com/career/" target="_blank" rel="noreferrer" className="hover:text-[#A89968]">About working with us</a></li>
           </ul>
         </div>
         <div>
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A8A8A] mb-3">
-            For Employers
+            Contact
           </div>
           <ul className="space-y-2 text-sm text-[#525252]">
-            <li><a href="/login" className="hover:text-[#A89968]">Admin panel</a></li>
+            <li>PT Archi Indonesia Tbk</li>
+            <li>Headquarters: Jakarta</li>
+            <li>Toka Tindung Site: North Sulawesi</li>
+            <li><a href="mailto:hrd@archi.co.id" className="hover:text-[#A89968]">hrd@archi.co.id</a></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-[#E8E5DC]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-4 text-xs text-[#8A8A8A] flex justify-between">
-          <span>© {new Date().getFullYear()} HireFlow</span>
-          <span className="font-mono">build · v1.0</span>
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-4 text-xs text-[#8A8A8A] flex justify-between flex-col sm:flex-row gap-2">
+          <span>© {new Date().getFullYear()} PT Archi Indonesia Tbk. All rights reserved.</span>
+          <span className="font-mono">recruitment.archi · v1.0</span>
         </div>
       </div>
     </footer>

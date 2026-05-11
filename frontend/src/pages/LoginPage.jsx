@@ -53,28 +53,24 @@ export default function LoginPage() {
       <div className="hidden lg:flex bg-[#A89968] text-white p-12 flex-col justify-between relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
         <div className="relative">
-          <div className="flex items-center gap-3">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M20 4 L36 36 H30 L26.5 28 H13.5 L10 36 H4 Z" stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-              <path d="M16 22 L24 22" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-            <div>
-              <div className="font-display font-bold text-xl">HireFlow</div>
-              <div className="text-[10px] uppercase tracking-[0.25em] text-white/80">Recruitment Platform</div>
-            </div>
-          </div>
+          <img
+            src="/brand/logo-archi-full.webp"
+            alt="Archi Indonesia"
+            className="h-14 w-auto brightness-0 invert"
+          />
         </div>
         <div className="relative">
-          <div className="text-xs uppercase tracking-[0.22em] text-white/80 mb-3">Welcome back</div>
+          <div className="text-xs uppercase tracking-[0.22em] text-white/80 mb-3">Welcome to the Career Portal</div>
           <h2 className="font-display font-bold text-4xl tracking-tight leading-tight">
-            Hiring is hard.<br/>
-            <span className="text-[#F5EFE2]">We make it easier.</span>
+            Human Capital is<br/>
+            <span className="text-[#F5EFE2]">the ultimate asset.</span>
           </h2>
           <p className="mt-4 text-white/85 max-w-md leading-relaxed">
-            Apply once, track everything. Or run your entire pipeline from a single, AI-augmented dashboard.
+            Apply once, track everything. Or — if you're part of our HR team — manage the entire
+            recruitment pipeline from a single AI-augmented dashboard.
           </p>
         </div>
-        <div className="relative text-xs text-white/70">© {new Date().getFullYear()} HireFlow</div>
+        <div className="relative text-xs text-white/70">© {new Date().getFullYear()} PT Archi Indonesia Tbk</div>
       </div>
 
       <div className="flex items-center justify-center p-8">
@@ -83,7 +79,7 @@ export default function LoginPage() {
             {mode === "login" ? "Sign in" : "Create account"}
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight">
-            {mode === "login" ? "Welcome back." : "Join HireFlow."}
+            {mode === "login" ? "Welcome back." : "Join Archi Indonesia."}
           </h1>
           <p className="text-sm text-gray-600 mt-2">
             {mode === "login"
@@ -179,7 +175,9 @@ export default function LoginPage() {
 
           <div className="mt-8 border border-gray-200 p-4 text-xs text-gray-600 bg-[#FAFAFA]">
             <div className="font-semibold uppercase tracking-wider mb-1">Demo admin</div>
-            <div>admin@erecruit.com / admin123</div>
+            <div>admin@archi.co.id / admin123</div>
+            <div className="mt-1.5 font-semibold uppercase tracking-wider">Demo applicant</div>
+            <div>aditya.pratama@example.com / applicant123</div>
           </div>
         </div>
       </div>

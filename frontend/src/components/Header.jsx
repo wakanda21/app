@@ -4,17 +4,6 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { LogOut, User, LayoutDashboard, Search } from "lucide-react";
 
-function BrandMark({ light = false }) {
-  // Archi-inspired triangular monogram (3 ascending bars forming an A)
-  const stroke = light ? "#FFFFFF" : "#A89968";
-  return (
-    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <path d="M20 4 L36 36 H30 L26.5 28 H13.5 L10 36 H4 Z" stroke={stroke} strokeWidth="2.4" strokeLinejoin="round" />
-      <path d="M16 22 L24 22" stroke={stroke} strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -28,11 +17,11 @@ export default function Header() {
     <header data-testid="site-header" className="archi-band sticky top-0 z-40 border-b border-[#8C7E55]/40">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
         <Link to="/" data-testid="header-logo" className="flex items-center gap-3 group">
-          <BrandMark light />
-          <div className="leading-tight">
-            <div className="font-display text-lg font-bold text-white tracking-tight">HireFlow</div>
-            <div className="text-[10px] uppercase tracking-[0.25em] text-white/80">Recruitment Platform</div>
-          </div>
+          <img
+            src="/brand/logo-archi-full.webp"
+            alt="Archi Indonesia"
+            className="h-12 w-auto brightness-0 invert"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-10 text-sm font-medium text-white/90">
