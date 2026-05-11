@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap');
 
 @tailwind base;
@@ -6,39 +6,42 @@
 @tailwind utilities;
 
 :root {
-    --brand: #002FA7;
-    --brand-hover: #002480;
-    --ai-accent: #FF6B00;
-    --ai-subtle: #FFF0E6;
-    --ink: #000000;
-    --ink-muted: #4B5563;
+    /* Archi Indonesia inspired palette */
+    --brand: #A89968;          /* warm gold/khaki */
+    --brand-hover: #8C7E55;    /* deeper gold */
+    --brand-soft: #D9CFA9;     /* light gold */
+    --ai-accent: #8C6F3A;      /* bronze (for AI panels) */
+    --ai-subtle: #F5EFE2;      /* cream */
+    --ink: #1F1F1F;            /* near-black heading */
+    --ink-soft: #525252;       /* body text (Archi default) */
+    --ink-muted: #8A8A8A;
     --surface: #FFFFFF;
-    --surface-alt: #FAFAFA;
-    --line: #E5E7EB;
+    --surface-alt: #FAF9F6;    /* warm white section */
+    --line: #E8E5DC;           /* warm border */
 }
 
 @layer base {
     :root {
         --background: 0 0% 100%;
-        --foreground: 0 0% 0%;
+        --foreground: 0 0% 12%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 0%;
+        --card-foreground: 0 0% 12%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 0%;
-        --primary: 222 100% 33%;
+        --popover-foreground: 0 0% 12%;
+        --primary: 43 26% 53%;            /* #A89968 */
         --primary-foreground: 0 0% 100%;
-        --secondary: 0 0% 96%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96%;
-        --muted-foreground: 220 9% 38%;
-        --accent: 24 100% 50%;
-        --accent-foreground: 0 0% 0%;
-        --destructive: 0 84% 60%;
+        --secondary: 45 25% 96%;
+        --secondary-foreground: 0 0% 12%;
+        --muted: 45 25% 96%;
+        --muted-foreground: 0 0% 38%;
+        --accent: 35 41% 39%;             /* bronze */
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 70% 50%;
         --destructive-foreground: 0 0% 98%;
-        --border: 220 13% 91%;
-        --input: 220 13% 91%;
-        --ring: 222 100% 33%;
-        --radius: 0.375rem;
+        --border: 45 18% 88%;
+        --input: 45 18% 88%;
+        --ring: 43 26% 53%;
+        --radius: 0.25rem;
     }
 }
 
@@ -50,23 +53,39 @@ html, body {
     margin: 0;
     padding: 0;
     background: var(--surface);
-    color: var(--ink);
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ink-soft);
+    font-family: 'Manrope', 'Gotham Book', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
 .font-display {
-    font-family: 'Cabinet Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Manrope', 'Gotham Book', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .font-mono {
     font-family: 'JetBrains Mono', monospace;
 }
 
+/* Archi-style top brand bar — gold band over white site */
+.archi-band {
+    background: var(--brand);
+    color: #FFFFFF;
+}
+
 /* Selection */
 ::selection {
-    background: #002FA7;
+    background: var(--brand);
     color: #fff;
 }
 
@@ -77,42 +96,58 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #002FA7;
+    box-shadow: 0 0 0 2px var(--brand);
 }
 
 /* Subtle grid pattern for hero */
 .grid-bg {
     background-image:
-        linear-gradient(rgba(0, 47, 167, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 47, 167, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(168, 153, 104, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 153, 104, 0.06) 1px, transparent 1px);
     background-size: 64px 64px;
 }
 
 .dashed-dropzone {
-    border: 2px dashed #E5E7EB;
+    border: 2px dashed var(--line);
     transition: border-color 0.2s, background-color 0.2s;
 }
 .dashed-dropzone:hover,
 .dashed-dropzone.is-drag {
-    border-color: #002FA7;
-    background-color: #F5F7FF;
+    border-color: var(--brand);
+    background-color: var(--surface-alt);
 }
 
 /* Status badges */
-.badge-pending { background: #FEF3C7; color: #92400E; }
-.badge-review { background: #DBEAFE; color: #1E40AF; }
-.badge-interview { background: #EDE9FE; color: #5B21B6; }
+.badge-pending  { background: #FEF3C7; color: #92400E; }
+.badge-review   { background: #DBEAFE; color: #1E40AF; }
+.badge-interview{ background: #EDE9FE; color: #5B21B6; }
 .badge-accepted { background: #D1FAE5; color: #065F46; }
 .badge-rejected { background: #FEE2E2; color: #991B1B; }
 
-/* Smooth transitions for cards */
+/* Cards */
 .job-card {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    background: #fff;
 }
 .job-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
-    border-color: #002FA7;
+    box-shadow: 0 6px 18px -8px rgba(168, 153, 104, 0.35);
+    border-color: var(--brand);
+}
+
+/* Archi-style minimal "more →" link */
+.link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand);
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, gap 0.2s;
+}
+.link-more:hover {
+    border-bottom-color: var(--brand);
+    gap: 12px;
 }
 
 button:active {

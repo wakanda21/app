@@ -26,7 +26,7 @@ export default function ApplicantDashboard() {
       <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-2">
         My applications
       </div>
-      <h1 className="font-display text-3xl lg:text-4xl font-black tracking-tight">
+      <h1 className="font-display text-3xl lg:text-4xl font-bold tracking-tight">
         Application timeline
       </h1>
       <p className="text-sm text-gray-600 mt-2 max-w-xl">
@@ -42,7 +42,7 @@ export default function ApplicantDashboard() {
           <Link
             to="/"
             data-testid="dashboard-browse-link"
-            className="inline-block mt-4 bg-[#002FA7] text-white px-5 py-2.5 text-sm hover:bg-[#002480]"
+            className="inline-block mt-4 bg-[#A89968] text-white px-5 py-2.5 text-sm hover:bg-[#8C7E55]"
           >
             Browse jobs →
           </Link>
@@ -70,7 +70,7 @@ export default function ApplicantDashboard() {
                 {a.ai_analysis?.score != null && (
                   <div className="text-right">
                     <div className="text-xs text-gray-500">AI score</div>
-                    <div className="font-display font-bold text-2xl text-[#FF6B00]">
+                    <div className="font-display font-bold text-2xl text-[#8C6F3A]">
                       {a.ai_analysis.score}
                     </div>
                   </div>

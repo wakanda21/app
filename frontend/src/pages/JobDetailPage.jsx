@@ -30,7 +30,7 @@ export default function JobDetailPage() {
     return (
       <div className="max-w-5xl mx-auto px-6 py-20">
         <h2 className="font-display text-2xl font-bold">Job not found</h2>
-        <Link to="/" className="text-[#002FA7] mt-3 inline-block">← Back to jobs</Link>
+        <Link to="/" className="text-[#A89968] mt-3 inline-block">← Back to jobs</Link>
       </div>
     );
   }
@@ -40,7 +40,7 @@ export default function JobDetailPage() {
       <Link
         to="/"
         data-testid="job-detail-back"
-        className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#002FA7] mb-6"
+        className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#A89968] mb-6"
       >
         <ArrowLeft size={14} /> All jobs
       </Link>
@@ -50,7 +50,7 @@ export default function JobDetailPage() {
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-3">
             {job.category}
           </div>
-          <h1 data-testid="job-detail-title" className="font-display text-4xl lg:text-5xl font-black tracking-tighter leading-none">
+          <h1 data-testid="job-detail-title" className="font-display text-4xl lg:text-5xl font-bold tracking-tight leading-none">
             {job.title}
           </h1>
           <div className="mt-4 inline-flex items-center gap-2 text-gray-700">
@@ -83,7 +83,7 @@ export default function JobDetailPage() {
             data-testid="job-apply-btn"
             disabled={job.status !== "open"}
             onClick={() => navigate(`/jobs/${job.id}/apply`)}
-            className="w-full mt-5 h-12 bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none"
+            className="w-full mt-5 h-12 bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none"
           >
             {job.status === "open" ? "Apply now →" : "Closed"}
           </Button>

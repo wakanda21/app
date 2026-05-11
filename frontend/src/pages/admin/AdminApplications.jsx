@@ -64,7 +64,7 @@ export default function AdminApplications() {
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">
             Applications
           </div>
-          <h1 className="font-display text-3xl font-black tracking-tight">All applicants</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight">All applicants</h1>
         </div>
       </div>
 
@@ -129,7 +129,7 @@ export default function AdminApplications() {
                   <TableCell><StatusBadge status={a.status} /></TableCell>
                   <TableCell>
                     {a.ai_analysis?.score != null ? (
-                      <span className="inline-flex items-center gap-1 font-mono font-bold text-[#FF6B00]">
+                      <span className="inline-flex items-center gap-1 font-mono font-bold text-[#8C6F3A]">
                         <Sparkles size={12} /> {a.ai_analysis.score}
                       </span>
                     ) : (
@@ -140,7 +140,7 @@ export default function AdminApplications() {
                     <Link
                       to={`/admin/applications/${a.id}`}
                       data-testid={`admin-view-app-${a.id}`}
-                      className="inline-flex items-center gap-1 text-[#002FA7] text-sm font-medium hover:underline"
+                      className="inline-flex items-center gap-1 text-[#A89968] text-sm font-medium hover:underline"
                     >
                       <Eye size={14} /> View
                     </Link>

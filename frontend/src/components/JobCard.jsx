@@ -17,7 +17,7 @@ export default function JobCard({ job }) {
           <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-700">Closed</span>
         )}
       </div>
-      <h3 className="font-display font-bold text-xl mt-3 leading-tight group-hover:text-[#002FA7]">
+      <h3 className="font-display font-bold text-xl mt-3 leading-tight group-hover:text-[#A89968]">
         {job.title}
       </h3>
       <div className="text-sm text-gray-700 mt-1">{job.company}</div>
@@ -36,7 +36,7 @@ export default function JobCard({ job }) {
       </div>
       <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
         <span className="text-gray-500">{job.applications_count ?? 0} applicants</span>
-        <span className="inline-flex items-center gap-1 text-[#002FA7] font-medium">
+        <span className="inline-flex items-center gap-1 text-[#A89968] font-medium">
           View <ArrowRight size={14} />
         </span>
       </div>

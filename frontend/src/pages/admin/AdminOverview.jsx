@@ -11,9 +11,9 @@ function Stat({ label, value, icon: Icon, accent }) {
     <div data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`} className="border border-gray-200 p-6 bg-white">
       <div className="flex items-start justify-between">
         <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">{label}</div>
-        <Icon size={16} className={accent ? "text-[#FF6B00]" : "text-[#002FA7]"} />
+        <Icon size={16} className={accent ? "text-[#8C6F3A]" : "text-[#A89968]"} />
       </div>
-      <div className="font-display font-black text-4xl mt-3 tracking-tighter">{value}</div>
+      <div className="font-display font-bold text-4xl mt-3 tracking-tight">{value}</div>
     </div>
   );
 }
@@ -45,14 +45,14 @@ export default function AdminOverview() {
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">
             Overview
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-black tracking-tight">
+          <h1 className="font-display text-3xl lg:text-4xl font-bold tracking-tight">
             Hiring control room
           </h1>
         </div>
         <Link
           to="/admin/jobs"
           data-testid="overview-create-job"
-          className="bg-[#002FA7] text-white px-4 py-2 text-sm hover:bg-[#002480]"
+          className="bg-[#A89968] text-white px-4 py-2 text-sm hover:bg-[#8C7E55]"
         >
           + New job
         </Link>
@@ -74,7 +74,7 @@ export default function AdminOverview() {
             {["pending", "review", "interview", "accepted", "rejected"].map((s) => (
               <div key={s} className="border border-gray-200 p-4">
                 <StatusBadge status={s} />
-                <div className="font-display font-black text-3xl mt-3">
+                <div className="font-display font-bold text-3xl mt-3">
                   {stats.applications_by_status?.[s] ?? 0}
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function AdminOverview() {
                     key={a.id}
                     to={`/admin/applications/${a.id}`}
                     data-testid={`recent-app-${a.id}`}
-                    className="flex items-center justify-between border border-gray-200 px-4 py-3 hover:border-[#002FA7] transition-colors"
+                    className="flex items-center justify-between border border-gray-200 px-4 py-3 hover:border-[#A89968] transition-colors"
                   >
                     <div>
                       <div className="font-medium">{a.full_name}</div>
@@ -106,19 +106,19 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        <div className="border border-[#FF6B00]/30 bg-[#FFF0E6] p-6 flex flex-col">
-          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF6B00] mb-2">
+        <div className="border border-[#8C6F3A]/30 bg-[#F5EFE2] p-6 flex flex-col">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-2">
             AI assist
           </div>
           <h3 className="font-display font-bold text-xl">Claude Sonnet 4.5 ATS</h3>
           <p className="text-sm text-gray-700 mt-2 flex-1">
             Run AI compatibility analysis on any applicant to instantly see strengths, gaps and a match score.
           </p>
-          <img src={AI_IMG} alt="" className="mt-4 w-full h-32 object-cover border border-gray-200" />
+          <img src={AI_IMG} alt="" className="hidden mt-4 w-full h-32 object-cover border border-[#E8E5DC]" />
           <Link
             to="/admin/applications"
             data-testid="overview-go-applications"
-            className="mt-4 inline-block bg-black text-white px-4 py-2 text-sm hover:bg-[#002FA7]"
+            className="mt-4 inline-block bg-black text-white px-4 py-2 text-sm hover:bg-[#A89968]"
           >
             Go to applications →
           </Link>

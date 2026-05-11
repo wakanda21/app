@@ -19,7 +19,7 @@ function ScoreRing({ score }) {
   const pct = Math.max(0, Math.min(100, score || 0));
   const circumference = 2 * Math.PI * 42;
   const offset = circumference - (pct / 100) * circumference;
-  const color = pct >= 75 ? "#10B981" : pct >= 50 ? "#FF6B00" : "#EF4444";
+  const color = pct >= 75 ? "#10B981" : pct >= 50 ? "#8C6F3A" : "#EF4444";
   return (
     <div className="relative w-32 h-32" data-testid="ai-score-ring">
       <svg className="w-32 h-32 -rotate-90" viewBox="0 0 100 100">
@@ -38,7 +38,7 @@ function ScoreRing({ score }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="font-display font-black text-3xl">{pct}</div>
+        <div className="font-display font-bold text-3xl">{pct}</div>
         <div className="text-[10px] uppercase tracking-wider text-gray-500">match</div>
       </div>
     </div>
@@ -102,7 +102,7 @@ export default function AdminApplicationDetail() {
       <Link
         to="/admin/applications"
         data-testid="appdetail-back"
-        className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#002FA7] mb-6"
+        className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#A89968] mb-6"
       >
         <ArrowLeft size={14} /> All applications
       </Link>
@@ -114,7 +114,7 @@ export default function AdminApplicationDetail() {
             <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-2">
               Applicant
             </div>
-            <h1 data-testid="appdetail-name" className="font-display text-3xl font-black tracking-tight">
+            <h1 data-testid="appdetail-name" className="font-display text-3xl font-bold tracking-tight">
               {app.full_name}
             </h1>
             <div className="mt-3 flex flex-wrap gap-4 text-sm text-gray-700">
@@ -150,7 +150,7 @@ export default function AdminApplicationDetail() {
                 target="_blank"
                 rel="noreferrer"
                 data-testid="appdetail-cv-link"
-                className="inline-flex items-center gap-1.5 text-sm text-[#002FA7] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm text-[#A89968] hover:underline"
               >
                 <FileText size={14} /> Open {app.cv_filename || "CV"}
               </a>
@@ -182,8 +182,8 @@ export default function AdminApplicationDetail() {
             <div className="mt-3"><StatusBadge status={app.status} /></div>
           </div>
 
-          <div className="border-2 border-[#FF6B00] bg-[#FFF8F2] p-6">
-            <div className="flex items-center gap-2 text-[#FF6B00]">
+          <div className="border-2 border-[#8C6F3A] bg-[#FAF6EC] p-6">
+            <div className="flex items-center gap-2 text-[#8C6F3A]">
               <Sparkles size={16} />
               <span className="text-xs font-semibold uppercase tracking-[0.22em]">AI Compatibility</span>
             </div>
@@ -198,7 +198,7 @@ export default function AdminApplicationDetail() {
                   data-testid="appdetail-analyze-btn"
                   onClick={onAnalyze}
                   disabled={analyzing}
-                  className="mt-3 w-full bg-[#FF6B00] text-white hover:bg-[#E25E00] hover:text-white rounded-none"
+                  className="mt-3 w-full bg-[#8C6F3A] text-white hover:bg-[#735A2E] hover:text-white rounded-none"
                 >
                   {analyzing ? "Analyzing…" : "Run AI analysis →"}
                 </Button>
@@ -271,7 +271,7 @@ export default function AdminApplicationDetail() {
                   variant="outline"
                   onClick={onAnalyze}
                   disabled={analyzing}
-                  className="mt-5 w-full rounded-none border-[#FF6B00] text-[#FF6B00] hover:bg-[#FF6B00] hover:text-white"
+                  className="mt-5 w-full rounded-none border-[#8C6F3A] text-[#8C6F3A] hover:bg-[#8C6F3A] hover:text-white"
                 >
                   {analyzing ? "Re-analyzing…" : "Re-run analysis"}
                 </Button>

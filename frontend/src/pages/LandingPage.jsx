@@ -66,14 +66,14 @@ export default function LandingPage() {
         />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF6B00] mb-5">
-              AI-powered recruitment · 2026
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-5">
+              AI-augmented recruitment platform
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-[0.95] tracking-tighter">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-tight">
               Find your next role.
               <br />
-              <span className="text-[#002FA7]">Powered by AI</span>
-              <span className="text-[#FF6B00]">.</span>
+              <span className="text-[#A89968]">Powered by intelligence</span>
+              <span className="text-[#8C6F3A]">.</span>
             </h1>
             <p className="mt-6 text-base sm:text-lg text-gray-700 max-w-xl leading-relaxed">
               Browse curated openings and apply in minutes. Our Claude-powered ATS analyses
@@ -88,7 +88,7 @@ export default function LandingPage() {
                   placeholder="Job title, company, or keyword"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  className="pl-10 h-12 border-gray-300 rounded-none focus-visible:ring-[#002FA7]"
+                  className="pl-10 h-12 border-gray-300 rounded-none focus-visible:ring-[#A89968]"
                 />
               </div>
               <Input
@@ -101,7 +101,7 @@ export default function LandingPage() {
               <Button
                 data-testid="hero-search-btn"
                 type="submit"
-                className="h-12 bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none px-8"
+                className="h-12 bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none px-8"
               >
                 Search
               </Button>
@@ -145,7 +145,7 @@ export default function LandingPage() {
           ].map((f, i) => (
             <div key={i} data-testid={`feature-${i}`} className="flex gap-4">
               <div className="w-10 h-10 bg-white border border-gray-200 flex items-center justify-center shrink-0">
-                <f.icon size={18} className="text-[#FF6B00]" />
+                <f.icon size={18} className="text-[#8C6F3A]" />
               </div>
               <div>
                 <div className="font-display font-bold text-base">{f.title}</div>
@@ -219,7 +219,7 @@ export default function LandingPage() {
 
         <div className="mt-12 border border-gray-200 bg-white p-8 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#FF6B00]">
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A]">
               For employers
             </div>
             <h3 className="font-display text-2xl lg:text-3xl font-bold mt-2">
@@ -232,7 +232,7 @@ export default function LandingPage() {
           <Link
             to="/login"
             data-testid="cta-admin-login"
-            className="bg-black text-white px-6 py-3 text-sm font-medium hover:bg-[#002FA7] transition-colors"
+            className="bg-black text-white px-6 py-3 text-sm font-medium hover:bg-[#A89968] transition-colors"
           >
             Admin login →
           </Link>

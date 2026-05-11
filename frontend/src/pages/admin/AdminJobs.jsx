@@ -116,12 +116,12 @@ export default function AdminJobs() {
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500">
             Jobs
           </div>
-          <h1 className="font-display text-3xl font-black tracking-tight">Manage openings</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight">Manage openings</h1>
         </div>
         <Button
           data-testid="admin-create-job-btn"
           onClick={openCreate}
-          className="bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none"
+          className="bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none"
         >
           <Plus size={14} /> New job
         </Button>
@@ -307,7 +307,7 @@ export default function AdminJobs() {
               data-testid="job-form-save"
               onClick={onSave}
               disabled={saving}
-              className="bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none"
+              className="bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none"
             >
               {saving ? "Saving…" : "Save"}
             </Button>

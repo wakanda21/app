@@ -117,7 +117,7 @@ export default function ApplyPage() {
             <Button
               data-testid="apply-go-dashboard"
               onClick={() => navigate("/dashboard")}
-              className="bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none"
+              className="bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none"
             >
               My applications
             </Button>
@@ -137,14 +137,14 @@ export default function ApplyPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 lg:px-12 py-12">
-      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#002FA7] mb-6">
+      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#A89968] mb-6">
         <ArrowLeft size={14} /> Back to job
       </Link>
 
       <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-2">
         Apply to
       </div>
-      <h1 className="font-display text-3xl lg:text-4xl font-black tracking-tight leading-none">
+      <h1 className="font-display text-3xl lg:text-4xl font-bold tracking-tight leading-none">
         {job.title}
       </h1>
       <div className="text-gray-600 mt-1">{job.company} · {job.location}</div>
@@ -204,7 +204,7 @@ export default function ApplyPage() {
             placeholder="Tell us why you're a great fit for this role…"
             value={form.cover_letter}
             onChange={(e) => setForm({ ...form, cover_letter: e.target.value })}
-            className="mt-1.5 border-gray-300 rounded-none focus-visible:ring-[#002FA7]"
+            className="mt-1.5 border-gray-300 rounded-none focus-visible:ring-[#A89968]"
           />
         </div>
 
@@ -228,7 +228,7 @@ export default function ApplyPage() {
             />
             {cv ? (
               <div className="flex items-center justify-center gap-3">
-                <FileText className="text-[#002FA7]" size={20} />
+                <FileText className="text-[#A89968]" size={20} />
                 <div className="text-sm">
                   <div className="font-medium">{cv.name}</div>
                   <div className="text-gray-500 text-xs">{(cv.size / 1024).toFixed(1)} KB · click to replace</div>
@@ -250,7 +250,7 @@ export default function ApplyPage() {
           data-testid="apply-submit-btn"
           type="submit"
           disabled={submitting}
-          className="h-12 bg-[#002FA7] text-white hover:bg-[#002480] hover:text-white rounded-none mt-2"
+          className="h-12 bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none mt-2"
         >
           {submitting ? "Submitting…" : "Submit application →"}
         </Button>
