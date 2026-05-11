@@ -1,91 +1,77 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { apiClient, formatApiError } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useAuth } from "@/context/AuthContext";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
-import { Upload, FileText, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, AlertCircle, FileText, User } from "lucide-react";
+
+const INFO_SOURCES = ["LinkedIn", "Website Perusahaan", "JobStreet", "Glints", "Referral", "Lainnya"];
 
 export default function ApplyPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
+
   const [job, setJob] = useState(null);
-  const [form, setForm] = useState({
-    full_name: "",
-    email: "",
-    phone: "",
-    experience_years: 0,
-    cover_letter: "",
-  });
-  const [cv, setCv] = useState(null);
-  const [drag, setDrag] = useState(false);
+  const [profile, setProfile] = useState(null);
+  const [user, setUser] = useState(null);
+  const [loadingJob, setLoadingJob] = useState(true);
+  const [loadingProfile, setLoadingProfile] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const fileInputRef = useRef(null);
+
+  const [form, setForm] = useState({
+    info_source: "Website Perusahaan",
+    salary_expectation: "",
+    available_from: "",
+    cover_letter: "",
+    reason_applying: "",
+    company_knowledge: "",
+  });
 
   useEffect(() => {
     (async () => {
       try {
         const { data } = await apiClient.get(`/jobs/${id}`);
         setJob(data);
-      } catch {
-        setJob(null);
+      } finally {
+        setLoadingJob(false);
+      }
+    })();
+    (async () => {
+      try {
+        const { data } = await apiClient.get("/profile");
+        setProfile(data.profile);
+        setUser(data.user);
+      } finally {
+        setLoadingProfile(false);
       }
     })();
   }, [id]);
 
-  useEffect(() => {
-    if (user) {
-      setForm((f) => ({
-        ...f,
-        full_name: f.full_name || user.name || "",
-        email: f.email || user.email || "",
-        phone: f.phone || user.phone || "",
-      }));
-    }
-  }, [user]);
-
-  const onFile = (file) => {
-    if (!file) return;
-    const allowed = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain"];
-    const ext = file.name.split(".").pop().toLowerCase();
-    if (!allowed.includes(file.type) && !["pdf", "doc", "docx", "txt"].includes(ext)) {
-      toast.error("CV must be PDF, DOC, DOCX, or TXT");
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      toast.error("CV file too large (max 8MB)");
-      return;
-    }
-    setCv(file);
-  };
-
-  const onDrop = (e) => {
-    e.preventDefault();
-    setDrag(false);
-    if (e.dataTransfer.files?.[0]) onFile(e.dataTransfer.files[0]);
-  };
+  const completed = profile?.profile_completed;
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (!cv) {
-      toast.error("Please upload your CV");
+    if (!completed) {
+      toast.error("Please complete your profile first.");
+      navigate(`/profile?next=/jobs/${id}/apply`);
       return;
     }
     setSubmitting(true);
     try {
       const data = new FormData();
       data.append("job_id", id);
-      data.append("full_name", form.full_name);
-      data.append("email", form.email);
-      data.append("phone", form.phone);
-      data.append("experience_years", String(form.experience_years || 0));
-      data.append("cover_letter", form.cover_letter || "");
-      data.append("cv", cv);
+      Object.entries(form).forEach(([k, v]) => data.append(k, v || ""));
       await apiClient.post("/applications", data, {
         headers: { "Content-Type": "multipart/form-data" },
       });
@@ -98,35 +84,32 @@ export default function ApplyPage() {
     }
   };
 
+  if (loadingJob || loadingProfile) {
+    return <div data-testid="apply-loading" className="max-w-3xl mx-auto px-6 py-20 text-[#525252]">Loading…</div>;
+  }
   if (!job) {
-    return <div className="max-w-3xl mx-auto px-6 py-20 text-gray-500">Loading job…</div>;
+    return (
+      <div className="max-w-3xl mx-auto px-6 py-20">
+        <h2 className="font-display text-2xl font-bold">Job not found</h2>
+        <Link to="/" className="text-[#A89968] mt-3 inline-block">← Back to jobs</Link>
+      </div>
+    );
   }
 
   if (success) {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24">
-        <div className="border border-gray-200 p-10 text-center">
-          <CheckCircle2 className="text-[#10B981] mx-auto" size={40} />
-          <h1 className="font-display text-3xl font-bold mt-4 tracking-tight">
-            Application sent!
-          </h1>
-          <p className="text-gray-600 mt-2">
+        <div className="border border-[#E8E5DC] p-10 text-center">
+          <CheckCircle2 className="text-green-600 mx-auto" size={40} />
+          <h1 className="font-display text-3xl font-bold mt-4 tracking-tight">Application sent!</h1>
+          <p className="text-[#525252] mt-2">
             We've received your application for <strong>{job.title}</strong>. You can track its status in your dashboard.
           </p>
           <div className="mt-6 flex gap-3 justify-center">
-            <Button
-              data-testid="apply-go-dashboard"
-              onClick={() => navigate("/dashboard")}
-              className="bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none"
-            >
+            <Button data-testid="apply-go-dashboard" onClick={() => navigate("/dashboard")} className="bg-[#A89968] hover:bg-[#8C7E55] text-white rounded-sm">
               My applications
             </Button>
-            <Button
-              data-testid="apply-go-home"
-              variant="outline"
-              onClick={() => navigate("/")}
-              className="rounded-none"
-            >
+            <Button data-testid="apply-go-home" variant="outline" onClick={() => navigate("/")} className="rounded-sm">
               Browse more jobs
             </Button>
           </div>
@@ -137,122 +120,146 @@ export default function ApplyPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 lg:px-12 py-12">
-      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#A89968] mb-6">
+      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-2 text-sm text-[#525252] hover:text-[#A89968] mb-6">
         <ArrowLeft size={14} /> Back to job
       </Link>
 
-      <div className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-500 mb-2">
-        Apply to
+      <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A8A8A] mb-2">
+        Apply to · {job.company}
       </div>
-      <h1 className="font-display text-3xl lg:text-4xl font-bold tracking-tight leading-none">
+      <h1 className="font-display text-3xl lg:text-4xl font-bold tracking-tight text-[#1F1F1F] leading-tight">
         {job.title}
       </h1>
-      <div className="text-gray-600 mt-1">{job.company} · {job.location}</div>
+      <div className="text-[#525252] mt-1">{job.location} · {job.type}</div>
+
+      {!completed && (
+        <div data-testid="apply-incomplete-warning" className="mt-8 border border-[#8C6F3A] bg-[#F5EFE2] p-5 flex items-start gap-3">
+          <AlertCircle className="text-[#8C6F3A] shrink-0 mt-0.5" size={20} />
+          <div className="flex-1">
+            <div className="font-semibold text-[#1F1F1F]">Profile belum lengkap</div>
+            <p className="text-sm text-[#525252] mt-1">
+              Sebelum melamar, Anda perlu melengkapi data pribadi & mengunggah CV di halaman profile.
+              Data ini hanya diisi sekali — semua lamaran berikutnya akan otomatis memakai profile yang sama.
+            </p>
+            <Button
+              data-testid="apply-go-profile"
+              onClick={() => navigate(`/profile?next=/jobs/${id}/apply`)}
+              className="mt-3 bg-[#A89968] hover:bg-[#8C7E55] text-white rounded-sm"
+            >
+              Lengkapi profile →
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {completed && profile && (
+        <div data-testid="apply-profile-summary" className="mt-8 border border-[#E8E5DC] p-5 grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#FAF9F6]">
+          <div className="md:col-span-2">
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-1">
+              Data otomatis dari profile
+            </div>
+            <div className="font-display font-bold text-lg text-[#1F1F1F] flex items-center gap-2">
+              <User size={16} /> {profile.full_name_ktp}
+            </div>
+            <div className="text-sm text-[#525252] mt-1 space-y-0.5">
+              <div>NIK: <span className="font-mono">{profile.nik}</span></div>
+              <div>{user?.email} · {user?.phone}</div>
+              <div>{profile.education_level} {profile.major} — {profile.institution}</div>
+              {profile.work_experiences?.[0]?.position && (
+                <div>Posisi saat ini: {profile.work_experiences[0].position} @ {profile.work_experiences[0].company}</div>
+              )}
+              <div className="inline-flex items-center gap-1.5 text-xs text-[#8A8A8A] mt-2">
+                <FileText size={12} /> CV: {profile.cv_filename}
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2 justify-center">
+            <Button data-testid="apply-edit-profile" variant="outline" onClick={() => navigate("/profile")} className="rounded-sm">
+              Edit profile
+            </Button>
+          </div>
+        </div>
+      )}
 
       <form onSubmit={onSubmit} className="mt-10 grid gap-6">
+        <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A]">
+          Pertanyaan khusus untuk posisi ini
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <Label className="font-semibold">Full name *</Label>
+            <Label className="font-semibold text-[#1F1F1F]">Sumber Informasi Lowongan *</Label>
+            <Select value={form.info_source} onValueChange={(v) => setForm({ ...form, info_source: v })}>
+              <SelectTrigger data-testid="apply-info-source" className="mt-1.5 h-11 rounded-sm border-[#E8E5DC]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {INFO_SOURCES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label className="font-semibold text-[#1F1F1F]">Harapan Gaji</Label>
             <Input
-              data-testid="apply-fullname"
-              required
-              value={form.full_name}
-              onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-              className="mt-1.5 h-11 border-gray-300 rounded-none"
+              data-testid="apply-salary"
+              placeholder="contoh: IDR 15.000.000 / bulan, atau Negotiable"
+              value={form.salary_expectation}
+              onChange={(e) => setForm({ ...form, salary_expectation: e.target.value })}
+              className="mt-1.5 h-11 rounded-sm border-[#E8E5DC]"
             />
           </div>
           <div>
-            <Label className="font-semibold">Email *</Label>
+            <Label className="font-semibold text-[#1F1F1F]">Ketersediaan Mulai Bekerja</Label>
             <Input
-              data-testid="apply-email"
-              type="email"
-              required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="mt-1.5 h-11 border-gray-300 rounded-none"
-            />
-          </div>
-          <div>
-            <Label className="font-semibold">Phone *</Label>
-            <Input
-              data-testid="apply-phone"
-              required
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="mt-1.5 h-11 border-gray-300 rounded-none"
-            />
-          </div>
-          <div>
-            <Label className="font-semibold">Years of experience</Label>
-            <Input
-              data-testid="apply-experience"
-              type="number"
-              min={0}
-              max={50}
-              value={form.experience_years}
-              onChange={(e) => setForm({ ...form, experience_years: e.target.value })}
-              className="mt-1.5 h-11 border-gray-300 rounded-none"
+              data-testid="apply-available"
+              type="date"
+              value={form.available_from}
+              onChange={(e) => setForm({ ...form, available_from: e.target.value })}
+              className="mt-1.5 h-11 rounded-sm border-[#E8E5DC]"
             />
           </div>
         </div>
 
         <div>
-          <Label className="font-semibold">Cover letter</Label>
+          <Label className="font-semibold text-[#1F1F1F]">Cover Letter *</Label>
           <Textarea
-            data-testid="apply-cover-letter"
-            rows={6}
-            placeholder="Tell us why you're a great fit for this role…"
+            data-testid="apply-cover"
+            rows={5}
+            placeholder="Ceritakan mengapa Anda cocok untuk posisi ini…"
             value={form.cover_letter}
             onChange={(e) => setForm({ ...form, cover_letter: e.target.value })}
-            className="mt-1.5 border-gray-300 rounded-none focus-visible:ring-[#A89968]"
+            className="mt-1.5 rounded-sm border-[#E8E5DC]"
+            required
           />
         </div>
-
         <div>
-          <Label className="font-semibold">CV / Resume *</Label>
-          <div
-            data-testid="apply-cv-dropzone"
-            onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-            onDragLeave={() => setDrag(false)}
-            onDrop={onDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`dashed-dropzone mt-1.5 px-6 py-10 text-center cursor-pointer ${drag ? "is-drag" : ""}`}
-          >
-            <input
-              ref={fileInputRef}
-              data-testid="apply-cv-input"
-              type="file"
-              accept=".pdf,.doc,.docx,.txt"
-              onChange={(e) => onFile(e.target.files?.[0])}
-              className="hidden"
-            />
-            {cv ? (
-              <div className="flex items-center justify-center gap-3">
-                <FileText className="text-[#A89968]" size={20} />
-                <div className="text-sm">
-                  <div className="font-medium">{cv.name}</div>
-                  <div className="text-gray-500 text-xs">{(cv.size / 1024).toFixed(1)} KB · click to replace</div>
-                </div>
-              </div>
-            ) : (
-              <div>
-                <Upload className="mx-auto text-gray-400" size={24} />
-                <div className="mt-2 text-sm font-medium">
-                  Click to upload or drag & drop
-                </div>
-                <div className="text-xs text-gray-500 mt-0.5">PDF, DOC, DOCX, TXT · max 8MB</div>
-              </div>
-            )}
-          </div>
+          <Label className="font-semibold text-[#1F1F1F]">Alasan Melamar Posisi Ini</Label>
+          <Textarea
+            data-testid="apply-reason"
+            rows={3}
+            value={form.reason_applying}
+            onChange={(e) => setForm({ ...form, reason_applying: e.target.value })}
+            className="mt-1.5 rounded-sm border-[#E8E5DC]"
+          />
+        </div>
+        <div>
+          <Label className="font-semibold text-[#1F1F1F]">Pengetahuan Anda tentang PT Archi Indonesia Tbk</Label>
+          <Textarea
+            data-testid="apply-company-knowledge"
+            rows={3}
+            placeholder="Apa yang Anda ketahui tentang perusahaan dan operasinya?"
+            value={form.company_knowledge}
+            onChange={(e) => setForm({ ...form, company_knowledge: e.target.value })}
+            className="mt-1.5 rounded-sm border-[#E8E5DC]"
+          />
         </div>
 
         <Button
           data-testid="apply-submit-btn"
           type="submit"
-          disabled={submitting}
-          className="h-12 bg-[#A89968] text-white hover:bg-[#8C7E55] hover:text-white rounded-none mt-2"
+          disabled={submitting || !completed}
+          className="h-12 bg-[#A89968] hover:bg-[#8C7E55] text-white rounded-sm mt-2"
         >
-          {submitting ? "Submitting…" : "Submit application →"}
+          {submitting ? "Submitting…" : completed ? "Submit application →" : "Lengkapi profile terlebih dahulu"}
         </Button>
       </form>
     </div>

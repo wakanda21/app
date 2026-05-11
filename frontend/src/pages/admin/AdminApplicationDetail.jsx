@@ -11,9 +11,143 @@ import {
 } from "@/components/ui/select";
 import StatusBadge from "@/components/StatusBadge";
 import { toast } from "sonner";
-import { ArrowLeft, Sparkles, Mail, Phone, Calendar, FileText, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Sparkles, Mail, Phone, Calendar, FileText, CheckCircle2, AlertTriangle, IdCard, MapPin, Heart, Droplet, GraduationCap, Briefcase, Users as UsersIcon } from "lucide-react";
 
 const STATUSES = ["pending", "review", "interview", "accepted", "rejected"];
+
+function InfoRow({ label, value }) {
+  if (!value) return null;
+  return (
+    <div className="flex flex-col">
+      <dt className="text-[11px] uppercase tracking-wider text-gray-500">{label}</dt>
+      <dd className="text-sm font-medium text-[#1F1F1F] mt-0.5 break-words">{value}</dd>
+    </div>
+  );
+}
+
+function DocLink({ label, kind, applicantId, available }) {
+  if (!available) return null;
+  return (
+    <a
+      href={`${API}/profile/${applicantId}/documents/${kind}`}
+      target="_blank"
+      rel="noreferrer"
+      data-testid={`doc-link-${kind}`}
+      className="inline-flex items-center gap-1.5 text-sm text-[#A89968] hover:underline border border-[#E8E5DC] px-3 py-2 hover:border-[#A89968]"
+    >
+      <FileText size={14} /> {label}
+    </a>
+  );
+}
+
+function ApplicantSnapshot({ snapshot, applicantId }) {
+  const s = snapshot || {};
+  const photoUrl = s.photo_path ? `${API}/profile/${applicantId}/documents/photo` : null;
+  return (
+    <div data-testid="appdetail-snapshot" className="border border-gray-200 bg-white p-6">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-display font-bold text-lg">Applicant profile snapshot</h3>
+        <span className="text-[10px] uppercase tracking-wider text-gray-500">data as submitted</span>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-5 mb-6">
+        {photoUrl && (
+          <img src={photoUrl} alt="Applicant" className="w-24 h-24 object-cover border border-[#E8E5DC] shrink-0" />
+        )}
+        <div className="flex-1">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-1">Data Pribadi</div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <InfoRow label="Nama (KTP)" value={s.full_name_ktp} />
+            <InfoRow label="NIK" value={s.nik} />
+            <InfoRow label="TTL" value={s.birth_place && s.birth_date ? `${s.birth_place}, ${s.birth_date}` : (s.birth_place || s.birth_date)} />
+            <InfoRow label="Status" value={s.marital_status} />
+            <InfoRow label="Gol. Darah" value={s.blood_type} />
+            <InfoRow label="Kesehatan" value={s.health_notes} />
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <InfoRow label="Alamat KTP" value={s.address_ktp} />
+        <InfoRow label="Alamat Domisili" value={s.address_domicile} />
+      </div>
+
+      <div className="border-t border-[#E8E5DC] pt-4 mb-4">
+        <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-2 flex items-center gap-1.5"><GraduationCap size={14} /> Pendidikan</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <InfoRow label="Jenjang" value={s.education_level} />
+          <InfoRow label="Institusi" value={s.institution} />
+          <InfoRow label="Jurusan" value={s.major} />
+          <InfoRow label="Tahun Lulus" value={s.graduation_year} />
+          <InfoRow label="IPK" value={s.gpa != null ? String(s.gpa) : null} />
+        </div>
+      </div>
+
+      {s.work_experiences?.length > 0 && (
+        <div className="border-t border-[#E8E5DC] pt-4 mb-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-3 flex items-center gap-1.5"><Briefcase size={14} /> Pengalaman Kerja</div>
+          <div className="space-y-4">
+            {s.work_experiences.map((w, i) => (
+              <div key={i} className="border-l-2 border-[#A89968] pl-4">
+                <div className="font-semibold text-[#1F1F1F]">{w.position} <span className="text-gray-500 font-normal">— {w.company}</span></div>
+                <div className="text-xs text-gray-500">{w.start_date || "—"} → {w.end_date || "sekarang"}</div>
+                {w.responsibilities && <p className="text-sm text-gray-700 mt-1 whitespace-pre-wrap">{w.responsibilities}</p>}
+                {w.reason_leaving && <p className="text-xs text-gray-500 mt-1"><em>Alasan berhenti: {w.reason_leaving}</em></p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(s.skills || s.certifications || s.organizations) && (
+        <div className="border-t border-[#E8E5DC] pt-4 mb-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-2">Keahlian & Organisasi</div>
+          <div className="grid grid-cols-1 gap-3 text-sm">
+            <InfoRow label="Keahlian" value={s.skills} />
+            <InfoRow label="Sertifikasi" value={s.certifications} />
+            <InfoRow label="Organisasi" value={s.organizations} />
+          </div>
+        </div>
+      )}
+
+      {(s.spouse_name || s.children_names || s.father_name || s.mother_name) && (
+        <div className="border-t border-[#E8E5DC] pt-4 mb-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-2 flex items-center gap-1.5"><UsersIcon size={14} /> Data Keluarga</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <InfoRow label="Suami/Istri" value={s.spouse_name} />
+            <InfoRow label="Anak" value={s.children_names} />
+            <InfoRow label="Nama Ayah" value={s.father_name} />
+            <InfoRow label="Nama Ibu" value={s.mother_name} />
+          </div>
+        </div>
+      )}
+
+      {(s.strengths || s.weaknesses) && (
+        <div className="border-t border-[#E8E5DC] pt-4 mb-4">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-2">Refleksi Diri</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <InfoRow label="Kelebihan" value={s.strengths} />
+            <InfoRow label="Kekurangan" value={s.weaknesses} />
+          </div>
+        </div>
+      )}
+
+      <div className="border-t border-[#E8E5DC] pt-4">
+        <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6F3A] mb-3">Dokumen Pendukung</div>
+        <div className="flex flex-wrap gap-2">
+          <DocLink label="CV" kind="cv" applicantId={applicantId} available={!!s.cv_path} />
+          <DocLink label="KTP" kind="ktp" applicantId={applicantId} available={!!s.ktp_path} />
+          <DocLink label="Ijazah" kind="diploma" applicantId={applicantId} available={!!s.diploma_path} />
+          <DocLink label="Portofolio" kind="portfolio" applicantId={applicantId} available={!!s.portfolio_path} />
+          <DocLink label="Pas Foto" kind="photo" applicantId={applicantId} available={!!s.photo_path} />
+          {!s.cv_path && !s.ktp_path && !s.diploma_path && !s.portfolio_path && !s.photo_path && (
+            <span className="text-xs text-gray-500">Hanya CV yang tersedia (dari aplikasi).</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ScoreRing({ score }) {
   const pct = Math.max(0, Math.min(100, score || 0));
@@ -141,6 +275,33 @@ export default function AdminApplicationDetail() {
               {app.cover_letter || <span className="text-gray-400 italic">No cover letter provided.</span>}
             </p>
           </div>
+
+          {app.applicant_snapshot && (
+            <ApplicantSnapshot snapshot={app.applicant_snapshot} applicantId={app.applicant_id} />
+          )}
+
+          {(app.info_source || app.salary_expectation || app.available_from || app.reason_applying || app.company_knowledge) && (
+            <div data-testid="appdetail-position-answers" className="border border-gray-200 bg-white p-6">
+              <h3 className="font-display font-bold text-lg mb-3">Position-specific answers</h3>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                {app.info_source && (<><dt className="text-gray-500">Sumber Info</dt><dd className="font-medium">{app.info_source}</dd></>)}
+                {app.salary_expectation && (<><dt className="text-gray-500">Harapan Gaji</dt><dd className="font-medium">{app.salary_expectation}</dd></>)}
+                {app.available_from && (<><dt className="text-gray-500">Mulai Bekerja</dt><dd className="font-medium">{app.available_from}</dd></>)}
+              </dl>
+              {app.reason_applying && (
+                <div className="mt-4">
+                  <div className="text-xs uppercase tracking-wider text-gray-500 mb-1">Alasan melamar</div>
+                  <p className="whitespace-pre-wrap text-sm text-gray-700">{app.reason_applying}</p>
+                </div>
+              )}
+              {app.company_knowledge && (
+                <div className="mt-4">
+                  <div className="text-xs uppercase tracking-wider text-gray-500 mb-1">Pengetahuan tentang perusahaan</div>
+                  <p className="whitespace-pre-wrap text-sm text-gray-700">{app.company_knowledge}</p>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="border border-gray-200 bg-white p-6">
             <div className="flex items-center justify-between mb-2">

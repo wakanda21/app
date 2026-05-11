@@ -20,7 +20,9 @@ from routers import auth as auth_router
 from routers import jobs as jobs_router
 from routers import applications as applications_router
 from routers import admin as admin_router
+from routers import profile as profile_router
 from seed_data import SAMPLE_JOBS, SAMPLE_APPLICANTS
+from seed_profiles import SAMPLE_PROFILES
 
 # MongoDB
 mongo_url = os.environ["MONGO_URL"]
@@ -36,7 +38,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="Archi Indonesia Recruitment API")
 api_router = APIRouter(prefix="/api")
 
-SEED_VERSION = "archi-v1"
+SEED_VERSION = "archi-v2-profile"
 APP_NAME = os.environ.get("APP_NAME", "erecruitment")
 
 
@@ -51,6 +53,7 @@ async def health():
 
 
 api_router.include_router(auth_router.router)
+api_router.include_router(profile_router.router)
 api_router.include_router(jobs_router.router)
 api_router.include_router(applications_router.router)
 api_router.include_router(admin_router.router)
@@ -137,9 +140,7 @@ async def _seed_sample_jobs():
 
 async def _seed_sample_applicants(job_id_by_code: dict):
     if not job_id_by_code:
-        # Fetch existing jobs to build lookup if jobs already existed
         jobs = await db.jobs.find({}, {"_id": 0, "id": 1, "title": 1}).to_list(50)
-        # We can't reliably map by code since we didn't store code; use title match heuristic
         for s in SAMPLE_JOBS:
             for j in jobs:
                 if j["title"].lower() == s["title"].lower():
@@ -152,66 +153,98 @@ async def _seed_sample_applicants(job_id_by_code: dict):
 
     for a in SAMPLE_APPLICANTS:
         acct = a["account"]
-        # 1. Create user account
+        email_key = acct["email"].lower()
+        profile_seed = SAMPLE_PROFILES.get(email_key, {})
+
         user_id = str(uuid.uuid4())
-        await db.users.insert_one({
+        # 1. Create user account with embedded profile
+        user_doc = {
             "id": user_id,
-            "email": acct["email"].lower(),
+            "email": email_key,
             "name": acct["name"],
             "phone": acct["phone"],
             "role": "applicant",
             "password_hash": hash_password(acct["password"]),
             "created_at": datetime.now(timezone.utc).isoformat(),
-        })
+            "profile": dict(profile_seed),
+        }
+        await db.users.insert_one(user_doc)
 
         job_id = job_id_by_code.get(a["job_code"])
         if not job_id:
             logger.warning(f"Skipping applicant {acct['email']} — job {a['job_code']} not found")
             continue
 
-        # 2. Upload CV (as .txt) to object storage
+        # 2. Upload CV (.txt) to Object Storage and attach to profile
         app_id = str(uuid.uuid4())
         cv_text = a["cv_text"]
-        path = f"{APP_NAME}/cv/{user_id}/{app_id}.txt"
+        cv_path = f"{APP_NAME}/profile/{user_id}/cv_{app_id}.txt"
         try:
-            put_object(path, cv_text.encode("utf-8"), "text/plain")
+            put_object(cv_path, cv_text.encode("utf-8"), "text/plain")
         except Exception as e:
             logger.error(f"CV upload failed for {acct['email']}: {e}")
             continue
 
+        # Persist CV reference + completion flag on profile
+        await db.users.update_one(
+            {"id": user_id},
+            {"$set": {
+                "profile.cv_path": cv_path,
+                "profile.cv_filename": f"{profile_seed.get('full_name_ktp','applicant').replace(' ','_')}_CV.txt",
+                "profile.cv_content_type": "text/plain",
+                "profile.profile_completed": True,
+                "profile.updated_at": datetime.now(timezone.utc).isoformat(),
+            }},
+        )
+
+        # Re-fetch to get final profile snapshot
+        updated_user = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+        profile = updated_user.get("profile") or {}
+
         applied_at = (datetime.now(timezone.utc) - timedelta(days=a["days_ago"])).isoformat()
         form = a["form"]
+
+        # Approximate years of experience from work_experiences (or fallback to seed value)
+        exp_years = form.get("experience_years", 0)
+
         app_doc = {
             "id": app_id,
             "job_id": job_id,
             "applicant_id": user_id,
-            "full_name": form["full_name"],
-            "email": form["email"].lower(),
-            "phone": form["phone"],
-            "experience_years": form["experience_years"],
+            # Position-specific answers (sample)
+            "info_source": "Website Perusahaan",
+            "salary_expectation": "Negotiable",
+            "available_from": (datetime.now(timezone.utc) + timedelta(days=30)).date().isoformat(),
             "cover_letter": form["cover_letter"],
-            "cv_storage_path": path,
-            "cv_filename": f"{form['full_name'].split(',')[0].replace(' ', '_')}_CV.txt",
+            "reason_applying": form["cover_letter"][:200],
+            "company_knowledge": "PT Archi Indonesia Tbk adalah salah satu produsen emas pure-play terbesar di Asia Tenggara dengan operasi utama Toka Tindung di Sulawesi Utara.",
+            # derived
+            "full_name": profile.get("full_name_ktp") or acct["name"],
+            "email": email_key,
+            "phone": acct["phone"],
+            "experience_years": exp_years,
+            "applicant_snapshot": profile,
+            # CV reference (reuse profile CV)
+            "cv_storage_path": cv_path,
+            "cv_filename": profile.get("cv_filename"),
             "cv_content_type": "text/plain",
-            "cv_size": len(cv_text.encode("utf-8")),
             "status": a["status"],
             "ai_analysis": None,
             "applied_at": applied_at,
         }
         await db.applications.insert_one(app_doc)
 
-        # 3. Optionally run AI analysis up-front so admin sees scores
         if a.get("run_ai"):
             try:
                 job_doc = await db.jobs.find_one({"id": job_id}, {"_id": 0})
                 analysis = await analyze_match(job_doc, app_doc, cv_text, session_id=f"seed-{app_id}")
                 analysis["analyzed_at"] = datetime.now(timezone.utc).isoformat()
                 await db.applications.update_one({"id": app_id}, {"$set": {"ai_analysis": analysis}})
-                logger.info(f"AI analysis pre-computed for {acct['email']} → score {analysis.get('score')}")
+                logger.info(f"AI pre-computed for {acct['email']} → score {analysis.get('score')}")
             except Exception as e:
-                logger.warning(f"Pre-AI analysis failed for {acct['email']}: {e}")
+                logger.warning(f"Pre-AI failed for {acct['email']}: {e}")
 
-    logger.info(f"Seeded {len(SAMPLE_APPLICANTS)} sample applicants.")
+    logger.info(f"Seeded {len(SAMPLE_APPLICANTS)} sample applicants with full profiles.")
 
 
 @app.on_event("startup")

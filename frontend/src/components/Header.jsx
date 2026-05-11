@@ -33,6 +33,11 @@ export default function Header() {
               My Applications
             </Link>
           )}
+          {user && user.role === "applicant" && (
+            <Link to="/profile" data-testid="nav-profile" className="hover:text-white transition-colors">
+              My Profile
+            </Link>
+          )}
           {user && user.role === "admin" && (
             <Link to="/admin" data-testid="nav-admin" className="hover:text-white transition-colors">
               Admin

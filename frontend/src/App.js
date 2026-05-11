@@ -12,6 +12,7 @@ import JobDetailPage from "@/pages/JobDetailPage";
 import ApplyPage from "@/pages/ApplyPage";
 import LoginPage from "@/pages/LoginPage";
 import ApplicantDashboard from "@/pages/ApplicantDashboard";
+import ProfilePage from "@/pages/ProfilePage";
 
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminOverview from "@/pages/admin/AdminOverview";
@@ -54,6 +55,14 @@ function App() {
                 element={
                   <ProtectedRoute role="applicant">
                     <ApplicantDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute role="applicant">
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
